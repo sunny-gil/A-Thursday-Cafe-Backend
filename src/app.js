@@ -1,11 +1,21 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const helmet = require("helmet");
+const compression = require("compression");
+const morgan = require("morgan");
 require("dotenv").config();
 
 const app = express();
 
 /* -------------------- CORE MIDDLEWARE -------------------- */
+// 🔥 Security headers
+app.use(helmet({ crossOriginResourcePolicy: false })); // allows serving images to other domains if needed
+// 🔥 Compress responses
+app.use(compression());
+// 🔥 HTTP request logger
+app.use(morgan("dev"));
+
 app.use(cors());
 
 app.set("trust proxy", true);
@@ -21,10 +31,11 @@ app.use(
 );
 
 /* -------------------- DEBUG (temporary) -------------------- */
-app.use((req, res, next) => {
-  // console.log("➡️", req.method, req.originalUrl);
-  next();
-});
+// Debug is now handled by Morgan
+// app.use((req, res, next) => {
+//   // console.log("➡️", req.method, req.originalUrl);
+//   // next();
+// });
 
 /* -------------------- ROUTES -------------------- */
 const homeRoutes = require("./routes/home.routes");
